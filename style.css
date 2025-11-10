@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+    --bg:#0f1724; /* deep blue */
+    --surface:#0b1220;
+    --card:#0f1728;
+    --muted:#9aa7bf;
+    --accent:#56b6f9; /* light blue */
+    --accent-2:#8b5cf6; /* violet for gradients */
+    --glass: rgba(255,255,255,0.03);
+    --success:#33d69f;
+    --danger:#ff6b6b;
+    --radius:12px;
+}
+
+*{box-sizing:border-box}
+html,body{
+    height:100%;
+    margin:0;
+    padding:0;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg, #071025 0%, #06121a 60%);
+    color: #e6eef8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* Page container */
+body{
+    max-width:1200px;
+    margin:28px auto;
+    padding:28px;
+}
+
+h1{
+    margin:0 0 18px 0;
+    font-size:1.6rem;
+    display:flex;
+    gap:14px;
+    align-items:center;
+}
+
+main.grid{
+    display:grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap:20px;
+    align-items:start;
+}
+
+.card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.04);
+    padding:20px;
+    border-radius:var(--radius);
+    box-shadow: 0 6px 18px rgba(5,8,15,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* Layout per card widths */
+#browser-info{grid-column: span 6}
+#system-info{grid-column: span 6}
+#geo-info{grid-column: span 4}
+#clipboard-info{grid-column: span 4}
+#network-info{grid-column: span 4}
+#vibrator-info{grid-column: span 4}
+#notification-info{grid-column: span 4}
+#device-info{grid-column: span 6}
+#export-info{grid-column: span 6}
+
+/* Responsive rules */
+@media (max-width:1000px){
+    #browser-info,#system-info,#device-info,#export-info{grid-column: span 12}
+    #geo-info,#clipboard-info,#network-info,#vibrator-info,#notification-info{grid-column: span 6}
+}
+@media (max-width:640px){
+    main.grid{padding:0}
+    #geo-info,#clipboard-info,#network-info,#vibrator-info,#notification-info{grid-column: span 12}
+}
+
+/* Section headings */
+.card h2{
+    margin:0 0 12px 0;
+    font-size:1.05rem;
+    color:#f6fbff;
+}
+
+.info-list{display:flex;flex-direction:column;gap:8px}
+
+.info-item{
+    padding:12px 14px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.02);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    color:var(--muted);
+}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+/* Buttons */
+button{
+    background: linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#061021;
+    border:0;
+    padding:8px 12px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, opacity .12s;
+    box-shadow: 0 6px 14px rgba(11,76,120,0.18);
+}
+button:hover{transform:translateY(-2px);opacity:0.98}
+button:active{transform:translateY(0)}
+
+button.secondary{
+    background:transparent;
+    color:var(--accent);
+    border:1px solid rgba(86,182,249,0.18);
+    box-shadow:none;
+}
+
+input[type="text"], textarea{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.05);
+    padding:10px 12px;
+    color: #e6eef8;
+    border-radius:8px;
+    min-width:200px;
+}
+
+.result{margin-top:10px;color:var(--muted);font-size:0.98rem}
+
+.badge{background:var(--glass);padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:600}
+
+/* Small helper styles */
+.muted{color:var(--muted)}
+
+/* subtle entrance animation for cards */
+@keyframes floatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{animation:floatIn .34s ease both}
+
+/* Accessibility focus */
+:focus{outline:3px solid rgba(86,182,249,0.18);outline-offset:3px}
+
+/* Export hint */
+#export-result{font-style:italic;color:var(--muted)}
+
+/* Small screens: reduce spacing */
+@media (max-width:420px){
+    body{padding:16px}
+    h1{font-size:1.2rem}
+    .controls{gap:8px}
+    button{padding:8px}
+}
+
+/* End of file */

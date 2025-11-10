@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoSystem - API Navigator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+ 
+<body>
+    <h1>🖥️ InfoSystem - Analyse du Navigateur</h1>
+ 
+    <main class="grid">
+        <section class="card" id="browser-info">
+            <h2>Informations Navigateur</h2>
+            <div id="browser-info-content" class="info-list" aria-live="polite"></div>
+        </section>
+ 
+        <section class="card" id="system-info">
+            <h2>Informations Système</h2>
+            <div id="system-info-content" class="info-list"></div>
+        </section>
+ 
+        <section class="card" id="geo-info">
+            <h2>Géolocalisation</h2>
+            <div class="controls">
+                <button id="geo-check-btn">Vérifier la géolocalisation</button>
+                <button id="geo-get-btn">Obtenir la position</button>
+            </div>
+            <p id="geolocation-result" class="result" aria-live="polite"></p>
+        </section>
+ 
+        <section class="card" id="clipboard-info">
+            <h2>Presse-papiers</h2>
+            <div class="controls">
+                <button id="clipboard-read-btn">Lire le presse-papiers</button>
+            </div>
+            <div class="controls">
+                <input type="text" id="textToCopy" placeholder="Texte à copier" aria-label="Texte à copier">
+                <button id="clipboard-copy-btn">Copier</button>
+            </div>
+            <p id="clipboard-result" class="result" aria-live="polite"></p>
+        </section>
+ 
+        <section class="card" id="network-info">
+            <h2>Réseau</h2>
+            <div class="controls">
+                <button id="network-btn">Obtenir les informations réseau</button>
+            </div>
+            <div id="network-result" class="result" aria-live="polite"></div>
+        </section>
+ 
+        <section class="card" id="vibrator-info">
+            <h2>Vibration</h2>
+            <div class="controls">
+                <button id="vibrate-short-btn">Courte (200ms)</button>
+                <button id="vibrate-long-btn">Longue (1000ms)</button>
+                <button id="vibrate-pattern-btn">Pattern</button>
+            </div>
+            <p id="vibrate-result" class="result" aria-live="polite"></p>
+        </section>
+ 
+        <section class="card" id="notification-info">
+            <h2>Notifications</h2>
+            <div class="controls">
+                <button id="notify-request-btn">Demander la permission</button>
+                <button id="notify-send-btn">Envoyer une notification test</button>
+            </div>
+            <p id="notify-result" class="result" aria-live="polite"></p>
+        </section>
+ 
+        <section class="card" id="device-info">
+            <h2>Type d'appareil</h2>
+            <div id="device-info-content" class="info-list"></div>
+        </section>
+ 
+        <section class="card" id="export-info">
+            <h2>Exporter</h2>
+            <div class="controls">
+                <button id="export-json-btn">Exporter toutes les infos en JSON</button>
+            </div>
+            <p id="export-result" class="result" aria-live="polite"></p>
+        </section>
+    </main>
+ 
+    <script src="js.js" defer></script>
+</body>
+ 
+</html>
